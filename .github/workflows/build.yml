@@ -97,11 +97,11 @@ jobs:
               compileSdk 34
 
               defaultConfig {
-                  applicationId "com.bybitbot.studio"
+                  applicationId "com.kashmeeri.bybitbot"
                   minSdk 24
                   targetSdk 34
-                  versionCode 2
-                  versionName "1.1"
+                  versionCode 3
+                  versionName "1.2"
               }
 
               buildTypes {
@@ -143,7 +143,7 @@ jobs:
                       android:windowSoftInputMode="adjustResize">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
+                          <category android:name="android.intent.category.CATEGORY_LAUNCHER" />
                       </intent-filter>
                   </activity>
               </application>
@@ -152,11 +152,6 @@ jobs:
 
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon
-
-      - name: Verify Launcher Activity
-        run: |
-          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 2>/dev/null | head -n 1)
-          if [ -n "$AAPT2" ]; then "$AAPT2" dump badging app/build/outputs/apk/debug/app-debug.apk | head -n 25; fi
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
@@ -169,6 +164,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk BybitBotStudio.apk
-          gh release create "v1.1.${{ github.run_number }}" BybitBotStudio.apk \
-            --title "Bybit Bot Studio v1.1.${{ github.run_number }}" \
+          gh release create "v1.2.${{ github.run_number }}" BybitBotStudio.apk \
+            --title "Bybit Bot Studio v1.2.${{ github.run_number }}" \
             --notes "Tap BybitBotStudio.apk below to install on Android"
